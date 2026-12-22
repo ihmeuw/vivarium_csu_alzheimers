@@ -23,6 +23,9 @@ The first step is to clone the repo::
   ...git will copy the repository from github and place it in your current directory...
   :~$ cd vivarium_csu_alzheimers
 
+If you downloaded this repository as a zip file from Zenodo, unzip it and
+``cd`` into the unzipped folder instead of cloning it.
+
 There are two environment options: a **local conda environment** (for personal machines)
 or a **shared environment on the cluster** with a lightweight venv wrapper.
 
@@ -123,17 +126,23 @@ This was written in December of 2026.
 Reproducing the Archived Model
 ------------------------------
 
-The published results were produced before this model was migrated onto the
-vivarium-suite framework packages, and that version cannot be installed alongside
-the current one: the old ``vivarium`` distribution and the current
+This model has two archived versions.
+
+**Phase 2 (model 16.0, results from November 2026).** This version. To
+reproduce it, create the environment from the lock files as described in
+`Alternative Installation Using "Lock" Files`_ and run the simulation as
+described in `Running Simulations`_. The artifacts used for the final runs
+are in ``src/vivarium_csu_alzheimers/artifacts``.
+
+**Phase 1.** The phase 1 results were produced before this model was migrated
+onto the vivarium-suite framework packages, and that version cannot be installed
+alongside the current one: the old ``vivarium`` distribution and the current
 ``vivarium-engine`` both own the ``vivarium`` namespace.
 
 To reproduce it, use the `Archiving release
 <https://github.com/ihmeuw/vivarium_csu_alzheimers/releases/tag/Archiving>`_, which
 carries that version of the code together with the conda and pip lock files
 describing the exact environment it ran in.
-
-New lock files will be generated when the current version of the model is archived.
 
 Usage
 -----

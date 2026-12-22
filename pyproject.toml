@@ -66,6 +66,7 @@ override-dependencies = ["pandas<3.0.0", "sqlalchemy>=2.0.0,<3.0.0", "numpy<2.0.
 where = ["src"]
 
 [tool.setuptools_scm]
+fallback_version = "2.0.0"
 tag_regex = '^(?P<prefix>v)?(?P<version>[^\+]+)(?P<suffix>.*)?$'
 
 # Only use version-like tags (v1.2.3 or 1.2.3) for the package version so that
