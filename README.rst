@@ -105,13 +105,17 @@ conda-forge, which avoids removing packages "if possible."
 Because certain packages we use can only be installed with pip and not with conda, there are a few
 steps to the process of creating an environment using these files::
 
-  ...Create a conda environment with all the conda packages...
-  :~$ conda create --name vivarium_csu_alzheimers --file vivarium_csu_alzheimers_lock_conda.txt
+  ...Create a conda environment with Python and git-lfs...
+  :~$ conda create --name vivarium_csu_alzheimers -c conda-forge python=3.11.18 git-lfs
   ...Activate the conda environment...
   :~$ conda activate vivarium_csu_alzheimers
-  ...Install the pip-only packages...
+  ...Install the pip packages...
   (vivarium_csu_alzheimers) :~$ pip install -r vivarium_csu_alzheimers_lock_pip.txt
   (vivarium_csu_alzheimers) :~$ pip install -e .
+
+On 64-bit Linux you may replace the first command with
+``conda create --name vivarium_csu_alzheimers --file vivarium_csu_alzheimers_lock_conda.txt``
+to match the archiving environment exactly.
 
 The standard installation above is recommended, but these archival files might be helpful in the future.
 This was written in December of 2026.
