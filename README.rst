@@ -23,6 +23,9 @@ The first step is to clone the repo::
   ...git will copy the repository from github and place it in your current directory...
   :~$ cd vivarium_csu_alzheimers
 
+If you downloaded this repository as a zip file from Zenodo, unzip it and
+``cd`` into the unzipped folder instead of cloning it.
+
 There are two environment options: a **local conda environment** (for personal machines)
 or a **shared environment on the cluster** with a lightweight venv wrapper.
 
@@ -92,20 +95,54 @@ are installing and running things in an isolated programming environment
 so it doesn't conflict with other source code and libraries on your
 system.
 
+Alternative Installation Using "Lock" Files
+-------------------------------------------
+
+To help with running this model after completion, we also have archival "lock" files, which are text
+descriptions of which packages (with which exact versions) are part of the environment. This allows
+us to rerun an older model, built on prior versions of software packages. These files are tracked
+in this git repository. The main disadvantage of the lock files is that they could stop working
+over time if packages are removed from the conda (or PyPI) package repositories. We primarily use
+conda-forge, which avoids removing packages "if possible."
+
+Because certain packages we use can only be installed with pip and not with conda, there are a few
+steps to the process of creating an environment using these files::
+
+  ...Create a conda environment with Python and git-lfs...
+  :~$ conda create --name vivarium_csu_alzheimers -c conda-forge python=3.11.18 git-lfs
+  ...Activate the conda environment...
+  :~$ conda activate vivarium_csu_alzheimers
+  ...Install the pip packages...
+  (vivarium_csu_alzheimers) :~$ pip install -r vivarium_csu_alzheimers_lock_pip.txt
+  (vivarium_csu_alzheimers) :~$ pip install -e .
+
+On 64-bit Linux you may replace the first command with
+``conda create --name vivarium_csu_alzheimers --file vivarium_csu_alzheimers_lock_conda.txt``
+to match the archiving environment exactly.
+
+The standard installation above is recommended, but these archival files might be helpful in the future.
+This was written in December of 2026.
+
 Reproducing the Archived Model
 ------------------------------
 
-The published results were produced before this model was migrated onto the
-vivarium-suite framework packages, and that version cannot be installed alongside
-the current one: the old ``vivarium`` distribution and the current
+This model has two archived versions.
+
+**Phase 2 (model 16.0, results from November 2026).** This version. To
+reproduce it, create the environment from the lock files as described in
+`Alternative Installation Using "Lock" Files`_ and run the simulation as
+described in `Running Simulations`_. The artifacts used for the final runs
+are in ``src/vivarium_csu_alzheimers/artifacts``.
+
+**Phase 1.** The phase 1 results were produced before this model was migrated
+onto the vivarium-suite framework packages, and that version cannot be installed
+alongside the current one: the old ``vivarium`` distribution and the current
 ``vivarium-engine`` both own the ``vivarium`` namespace.
 
 To reproduce it, use the `Archiving release
 <https://github.com/ihmeuw/vivarium_csu_alzheimers/releases/tag/Archiving>`_, which
 carries that version of the code together with the conda and pip lock files
 describing the exact environment it ran in.
-
-New lock files will be generated when the current version of the model is archived.
 
 Usage
 -----
