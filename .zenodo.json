@@ -1,6 +1,6 @@
 {
     "license": "BSD-3-Clause",
-    "title": "ihmeuw/vivarium_csu_alzheimers: Archival release",
+    "title": "ihmeuw/vivarium_csu_alzheimers: Archival release, phase 2",
     "upload_type": "software",
     "creators": [
         {
@@ -40,5 +40,5 @@
         }
     ],
     "access_right": "open",
-    "description": "Archival release of Alzheimer's disease hypothetical testing and treatment simulation software."
+    "description": "Archival release of phase 2 of the Alzheimer's disease hypothetical testing and treatment simulation software (model 16.0). To run this archived simulation model, download all files available from Zenodo. Unzip the zipfile and follow instructions provided in the README.rst file."
 }
